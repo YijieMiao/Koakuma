@@ -1,6 +1,6 @@
 # DLS and KAWA proof-edit experiments
 
-Koakuma 1.0 was tested with two Mathlib-only snapshots on Apple Silicon with 16 GB of memory, Lean 4.36.0 and the same [pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). The KAWA experiment covers the main library and its lecture checks only. Its preset requires a local source revision. The [core-only demo](getting-started.md) is publicly reproducible without either research checkout.
+Koakuma 1.0 was tested with two Mathlib-only snapshots on Apple Silicon with 16 GB of memory, Lean 4.36.0 and the same [pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). See the [adapter reference](lean-geometry.md) for the two configurations. The KAWA experiment covers the main library and its lecture checks only. Its preset requires a local source revision. The [core-only demo](getting-started.md) is publicly reproducible without either research checkout.
 
 ## Time to feedback
 
