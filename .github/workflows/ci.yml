@@ -38,6 +38,14 @@ jobs:
           cargo test --locked --lib
           target/debug/koakuma --help
           target/debug/lean-paper-export --version
+      - name: Install Lean on Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: bash scripts/install_test_lean.sh
+      - name: Export and verify a native Windows snapshot
+        if: runner.os == 'Windows'
+        shell: bash
+        run: KOAKUMA_BIN=target/debug/koakuma.exe bash tests/demo.sh
       - name: Install Lean for the integration tests
         if: runner.os == 'Linux'
         run: |

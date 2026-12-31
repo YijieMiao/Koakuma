@@ -29,6 +29,17 @@ def output(*args, cwd=ROOT):
     return subprocess.check_output(args, cwd=cwd, encoding="utf-8").strip()
 
 
+def demo_shell():
+    # Windows' bare bash.exe can be the WSL launcher, even inside Git Bash.
+    if os.name == "nt":
+        for root in Path(output("git", "--exec-path")).parents:
+            bash = root / "bin/bash.exe"
+            if bash.is_file() and bash.with_name("git.exe").is_file():
+                return str(bash)
+        raise SystemExit("Install Git for Windows with Git Bash to test the package")
+    return "bash"
+
+
 def package(dest):
     rustc = output("rustc", "-vV")
     host = next(line.split()[1] for line in rustc.splitlines() if line.startswith("host: "))
@@ -66,7 +77,7 @@ def package(dest):
         # Never let a developer's environment select a different executable.
         env = os.environ.copy()
         env.pop("KOAKUMA_BIN", None)
-        subprocess.run(["bash", "tests/demo.sh"], cwd=check, env=env, check=True)
+        subprocess.run([demo_shell(), "tests/demo.sh"], cwd=check, env=env, check=True)
         print(archive.name, hashlib.sha256(archive.read_bytes()).hexdigest())
 
 

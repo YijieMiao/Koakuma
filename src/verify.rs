@@ -87,6 +87,26 @@ pub fn inventory(root: &Path) -> Result<(String, usize)> {
     ensure!(paths.is_empty(), "extra file: {:?}", paths.first());
     Ok((hash(sums.as_bytes()), count))
 }
+fn verification_shell() -> Result<Command> {
+    // The Windows system bash.exe launches WSL. Use the Git for Windows
+    // shell alongside the native tools that built the source project.
+    #[cfg(windows)]
+    {
+        let git = Command::new("git").arg("--exec-path").output()?;
+        ensure!(git.status.success(), "cannot locate Git for Windows");
+        let exec = String::from_utf8(git.stdout)?;
+        for root in Path::new(exec.trim()).ancestors().skip(1) {
+            let bash = root.join("bin/bash.exe");
+            if bash.is_file() && bash.with_file_name("git.exe").is_file() {
+                return Ok(Command::new(bash));
+            }
+        }
+        anyhow::bail!("verification requires Git for Windows with Git Bash")
+    }
+    #[cfg(not(windows))]
+    Ok(Command::new("bash"))
+}
+
 pub fn verify(
     dir: &Path,
     run: bool,
@@ -140,7 +160,7 @@ pub fn verify(
     let log = fs::File::create(logdir.join("verify.log"))?;
     let mut report = json!({"inventory":digest,"status":"running","jobs":jobs,"isolation":"caller-managed","review":"pending"});
     fs::write(dir.join(REPORT), pretty(&report)?)?;
-    let status = Command::new("bash")
+    let status = verification_shell()?
         .current_dir(&dir)
         .arg("scripts/verify.sh")
         .env("KOAKUMA_VERIFY_JOBS", jobs.to_string())

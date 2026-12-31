@@ -52,8 +52,8 @@ generated snapshots and local evidence outside the files you submit.
 
 The [CI workflow](.github/workflows/ci.yml) builds both commands and runs unit
 tests on Linux, macOS and Windows. Linux also runs formatting, linting and
-the full Lean integration suite. A Windows CLI build alone gives no coverage
-of the Bash and Lake workflow on Windows.
+the full Lean integration suite. Windows also runs the standalone export
+and verification demo using Git Bash and the native Windows toolchain.
 
 ## Prepare a pull request
 
