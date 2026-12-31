@@ -67,4 +67,8 @@ Replace the theorem and test module names with yours. Repeat `--theorem` for mor
 - Use [`cone`](docs/cone.md) to see which dependencies occur in the statement and which occur in the proof.
 - Use [`select-batch`](docs/worker.md) to export several results from one checkout or [`prefetch`](docs/prefetch.md) to plan Mathlib cache downloads.
 
+## Design and implementation
+
+[Yijie Miao](https://github.com/YijieMiao) designed Koakuma and used GPT-6.3 Astra to implement it.
+
 [Apache 2.0](LICENSE) · [Credits](NOTICE) · [Design](docs/design.md) · [Release notes](CHANGELOG.md)

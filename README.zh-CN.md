@@ -67,4 +67,8 @@ out=$(mktemp -d)
 - 用 [`cone`](docs/cone.md) 区分定理陈述和证明各自依赖的声明。
 - 用 [`select-batch`](docs/worker.md) 从同一项目批量导出多组结果，或用 [`prefetch`](docs/prefetch.md) 查看需要下载哪些 Mathlib 缓存。
 
+## 设计与实现
+
+Koakuma 由[苗祎杰](https://github.com/YijieMiao)设计，使用 GPT-6.3 Astra 完成代码实现。
+
 [Apache 2.0 许可证](LICENSE) · [署名](NOTICE) · [设计思路（英文）](docs/design.md) · [版本记录（英文）](CHANGELOG.md)
