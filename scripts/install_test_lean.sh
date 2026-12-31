@@ -24,7 +24,7 @@ if sha256(Path(sys.argv[1]).read_bytes()).hexdigest() != sys.argv[2]:
     raise SystemExit("elan checksum mismatch")
 PY
 if [[ $ext == zip ]]; then
-  unzip -q elan.zip
+  python -m zipfile -e elan.zip .
   ./elan-init.exe -y --no-modify-path --default-toolchain none
   cygpath -w "$HOME/.elan/bin" >> "$GITHUB_PATH"
 else
