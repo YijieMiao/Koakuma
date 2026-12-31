@@ -1,0 +1,23 @@
+[package]
+name = "koakuma-lean"
+default-run = "koakuma"
+license = "Apache-2.0"
+description = "Extract reproducible Lean paper snapshots from pinned Git trees"
+version = "1.0.0"
+edition = "2024"
+repository = "https://github.com/YijieMiao/koakuma"
+publish = false
+
+[[bin]]
+name = "koakuma"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+toml = "0.9"
+walkdir = "2"

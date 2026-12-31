@@ -1,0 +1,13 @@
+koakuma
+Copyright koakuma contributors
+
+The interface observation code in lean/PaperInterface.lean and lean/Worker.lean
+is adapted from scripts/PublicInterface.lean in LeanGeometry, by the
+LeanGeometry contributors, distributed under Apache License 2.0.
+Source revision 2cf9e6e22ed93b67e1969d3c39698acfc59227fc
+https://github.com/YijieMiao/LeanGeometry
+Changes restrict observations to an ordered module selection, include
+available definition bodies, and support batched requests.
+
+The LeanGeometry example configurations refer to separate projects.
+Those projects and their mathematical libraries retain their own licenses.

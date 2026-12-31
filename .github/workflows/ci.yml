@@ -1,0 +1,58 @@
+name: CI
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: CLI on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: always
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Set up Rust
+        shell: bash
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --no-self-update
+      - name: Check formatting and lints
+        if: runner.os == 'Linux'
+        run: |
+          cargo fmt --all --check
+          cargo clippy --locked --all-targets -- -D warnings
+      - name: Build both commands and run unit tests
+        shell: bash
+        run: |
+          cargo build --locked --bins
+          cargo test --locked --lib
+          target/debug/koakuma --help
+          target/debug/lean-paper-export --version
+      - name: Install Lean for the integration tests
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends elan zstd
+          elan toolchain install leanprover/lean4:v4.36.0
+          elan run leanprover/lean4:v4.36.0 lean --version
+          python3 --version
+      - name: Exercise trusted synthetic projects
+        if: runner.os == 'Linux'
+        env:
+          KOAKUMA_BIN: target/debug/koakuma
+        run: |
+          cargo test --locked --test '*' -- --test-threads=1
+          for script in tests/*.sh; do
+            echo "Running $script"
+            bash "$script"
+          done

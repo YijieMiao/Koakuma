@@ -1,0 +1,9 @@
+name = "Doubling"
+defaultTargets = ["Doubling"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Doubling"
+globs = ["Doubling.+"]
