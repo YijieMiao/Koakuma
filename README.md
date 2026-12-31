@@ -1,10 +1,12 @@
-# Koakuma
+# Koakuma — Every proof, with everything it needs.
 
-Koakuma is a command-line tool for sharing Lean 4 proofs. Give it a theorem name and it collects the source modules needed to build that theorem in a standalone Lake project. The export records the Git revision and dependency versions so others can read, edit and rebuild the proof.
+Koakuma is a command-line tool for sharing Lean 4 proofs. Give it a theorem name and it follows the imports to collect the local source modules in a standalone Lake project. The project records the Git revision and dependency versions so others can rebuild and check the proof outside the original repository.
 
 [简体中文](README.zh-CN.md) · [Walkthrough](docs/getting-started.md) · [Checking proof edits](docs/incremental.md) · [Contributing](CONTRIBUTING.md)
 
 ## Download
+
+[v1.0.2](https://github.com/YijieMiao/Koakuma/releases/tag/v1.0.2) · December 31, 2026
 
 Get a [prebuilt archive](https://github.com/YijieMiao/Koakuma/releases/latest) for macOS (Apple Silicon or Intel), Linux (x86-64 or ARM64) or Windows (x86-64). [Verify the checksum](INSTALL.md) and extract the entire folder. Run `./koakuma --version` or `.\koakuma.exe --version` in PowerShell. You can use the CLI without installing Rust or Cargo.
 

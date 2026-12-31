@@ -1,10 +1,12 @@
-# Koakuma
+# Koakuma — Every proof, with everything it needs.
 
-Koakuma 是一个用于分享 Lean 4 证明的命令行工具。给它一个定理名，它会沿着导入关系找齐所需的源码模块，生成一个独立的 Lake 项目。导出时会记录 Git 提交和依赖版本，方便其他人阅读、修改和重新编译证明。
+Koakuma 是一个用于分享 Lean 4 证明的命令行工具。输入定理名，它会沿着导入关系收集所需的本地源码模块，生成独立的 Lake 项目。项目会记录 Git 提交和依赖版本，方便他人在原仓库之外重新编译、检验证明。
 
 [English](README.md) · [入门指南（英文）](docs/getting-started.md) · [检查证明改动（英文）](docs/incremental.md) · [参与开发（英文）](CONTRIBUTING.md)
 
 ## 下载
+
+[v1.0.2](https://github.com/YijieMiao/Koakuma/releases/tag/v1.0.2) · 2026 年 12 月 31 日
 
 [下载预编译包](https://github.com/YijieMiao/Koakuma/releases/latest)，支持 macOS（Apple 芯片或 Intel）、Linux（x86-64 或 ARM64）和 Windows（x86-64）。按[安装说明](INSTALL.md)核对校验值，完整解压后运行 `./koakuma --version`。Windows PowerShell 中使用 `.\koakuma.exe --version`。无需安装 Rust 或 Cargo。
 
