@@ -1,5 +1,11 @@
 # Changes
 
+## 1.0.2
+
+- Display `Koakuma 1.0.2` in version output on all five platforms. The command stays `koakuma`, and the `lean-paper-export` alias still works.
+- Use Koakuma consistently in help, documentation, build records and notices. New exports include the updated notice, so their inventory hashes can differ from earlier exports.
+- Check both unpacked executables against the exact display name and version during packaging.
+
 ## 1.0.1
 
 - Fix nested snapshot inventory checks on Windows. Retain strict validation of paths supplied by the user.

@@ -71,7 +71,9 @@ def package(dest):
         shutil.unpack_archive(archive, check.parent)
         for tool in ("koakuma", "lean-paper-export"):
             binary = check / (tool + suffix)
-            if output(binary, "--version", cwd=check) != f"Koakuma {VERSION}":
+            version = output(binary, "--version", cwd=check)
+            print(f"{binary.name} --version -> {version}", flush=True)
+            if version != f"Koakuma {VERSION}":
                 raise SystemExit(f"Wrong binary version for {tool}")
             run(binary, "--help", cwd=check)
         # Never let a developer's environment select a different executable.
