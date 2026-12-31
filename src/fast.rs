@@ -180,7 +180,7 @@ pub fn check_build(dir: &Path, digest: &str) -> Result<()> {
         lake(dir)
             .args([
                 "env",
-                "python3",
+                if cfg!(windows) { "python" } else { "python3" },
                 "-B",
                 "scripts/check_snapshot.py",
                 "packages"

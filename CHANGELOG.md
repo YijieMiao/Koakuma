@@ -1,5 +1,11 @@
 # Changes
 
+## 1.0.1
+
+- Fix nested snapshot inventory checks on Windows. Retain strict validation of paths supplied by the user.
+- Keep embedded scripts on LF line endings and choose Python for the host platform. Re-export to update previously generated scripts.
+- Provide [prebuilt packages](INSTALL.md) with a standalone demo, dependency notices and checksums. The release workflow tests each extracted package.
+
 ## 1.0.0
 
 First public source release. The following development milestones are bundled together. They do not identify separate published tags.

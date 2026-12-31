@@ -9,10 +9,9 @@ const REPORT: &str = ".lake/paper/verification.json";
 const FREEZE: &str = "provenance/freeze.json";
 
 fn ignored(p: &Path) -> bool {
-    matches!(
-        p.to_str(),
-        Some(".lake" | ".git" | "external/differential-geometry/.lake")
-    )
+    [".lake", ".git", "external/differential-geometry/.lake"]
+        .iter()
+        .any(|name| p == Path::new(name))
 }
 pub fn inventory(root: &Path) -> Result<(String, usize)> {
     let mut paths = BTreeSet::new();
@@ -35,14 +34,17 @@ pub fn inventory(root: &Path) -> Result<(String, usize)> {
             "unexpected object {}",
             ent.path().display()
         );
-        let p = ent
-            .path()
-            .strip_prefix(root)?
-            .to_str()
-            .context("non-UTF8 path")?;
+        // Convert only names discovered on disk. Inventory records and Git paths
+        // must still use literal forward slashes on every platform.
+        let relative = ent.path().strip_prefix(root)?;
+        let p = relative.to_str().context("non-UTF8 path")?;
+        #[cfg(windows)]
+        let normalized = p.replace('\\', "/");
+        #[cfg(windows)]
+        let p = normalized.as_str();
         safe_file(p)?;
         if p != SUMS && p != FREEZE {
-            paths.insert(p.to_owned());
+            ensure!(paths.insert(p.to_owned()), "duplicate file {p}");
         }
     }
     let sums = fs::read_to_string(root.join(SUMS))?;
@@ -194,4 +196,52 @@ pub fn freeze(dir: &Path) -> Result<()> {
     f.write_all(&pretty(&v)?)?;
     println!("Recorded local candidate only.");
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn nested_inventory_uses_git_paths_and_rejects_changes() -> Result<()> {
+        let temp = tempfile::tempdir()?;
+        let root = temp.path();
+        let mut sums = String::new();
+        for (name, data) in [
+            ("example/KoakumaTests.lean", "import Init\n"),
+            ("lake-manifest.json", "{}"),
+            ("lakefile.toml", "name = 'Demo'\n"),
+            ("lean-toolchain", "leanprover/lean4:v4.36.0\n"),
+            ("provenance/source-revision.json", r#"{"portable":true}"#),
+            ("scripts/verify.sh", "#!/usr/bin/env bash\n"),
+        ] {
+            let path = root.join(name);
+            fs::create_dir_all(path.parent().unwrap())?;
+            fs::write(path, data)?;
+            sums.push_str(&format!("{}  {name}\n", hash(data.as_bytes())));
+        }
+        fs::create_dir_all(root.join("external/differential-geometry/.lake/build"))?;
+        fs::write(
+            root.join("external/differential-geometry/.lake/build/test"),
+            "ignored",
+        )?;
+        fs::write(root.join(SUMS), &sums)?;
+        assert_eq!(inventory(root)?, (hash(sums.as_bytes()), 6));
+        fs::write(root.join(SUMS), sums.replace("scripts/", r"scripts\"))?;
+        assert!(
+            inventory(root)
+                .unwrap_err()
+                .to_string()
+                .contains("unsafe relative path")
+        );
+        fs::write(root.join(SUMS), &sums)?;
+        fs::write(root.join("example/KoakumaTests.lean"), "changed")?;
+        assert!(
+            inventory(root)
+                .unwrap_err()
+                .to_string()
+                .contains("changed file")
+        );
+        Ok(())
+    }
 }

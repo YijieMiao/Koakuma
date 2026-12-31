@@ -72,3 +72,18 @@ of the Bash and Lake workflow on Windows.
 
 The project uses the [Apache License 2.0](LICENSE). Please contribute only
 material you have permission to share.
+
+## Test a binary distribution
+
+On a supported host, build both commands with `cargo build --release --locked --bins`,
+then run `python3 scripts/package_binary.py target/dist` (use `python` on Windows).
+Use a clean checkout so that the build record describes the source you compiled.
+The packager includes the tracked standalone example, produces license notices
+from locked Cargo dependencies and runs the demo from a fresh extraction.
+
+Maintainers can run **Prebuilt binaries** on `main` with the exact tag name and
+publication unchecked for a five-platform rehearsal. For a new version, update
+the Cargo version and lockfile, changelog and `docs/releases/vX.Y.Z.md` together.
+The optional publish step requires passing builds and tests on every host,
+a new tag name and an unchanged main commit. It creates a GitHub Release with
+the same tested archives and a SHA-256 manifest.

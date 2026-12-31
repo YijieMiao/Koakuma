@@ -545,12 +545,14 @@ export PYTHONDONTWRITEBYTECODE=1
 mkdir -p .lake/paper
 : > .lake/paper/steps
 step() { echo "$1" >> .lake/paper/steps; echo "== $1 =="; }
+python=python3
+if [[ ${OS:-} == Windows_NT ]]; then python=python; fi
 step inventory
-python3 scripts/check_snapshot.py inventory
+"$python" scripts/check_snapshot.py inventory
 step build
 lake build --wfail LeanGeometry LeanGeometryTests
 step packages
-lake env python3 scripts/check_snapshot.py packages
+lake env "$python" scripts/check_snapshot.py packages
 step tests
 lake test --wfail
 step interface
@@ -558,7 +560,7 @@ lake env lean -j1 -DwarningAsError=true --run scripts/PaperInterface.lean $(cat 
 step edges
 lake env lean -j1 -DwarningAsError=true --run scripts/PaperEdges.lean $(cat provenance/public-modules.txt) > .lake/paper/edges.jsonl
 step compare
-python3 scripts/check_snapshot.py compare
+"$python" scripts/check_snapshot.py compare
 "#,
     );
     if c.portable {
@@ -641,7 +643,7 @@ python3 -B scripts/kawa/review.py --adapted .lake/paper/adapted.log > .lake/pape
             "replay.py adapted --objects .lake/build/lib/lean --verbose",
         );
     }
-    s.push_str("step final-inventory\npython3 scripts/check_snapshot.py inventory\n");
+    s.push_str("step final-inventory\n\"$python\" scripts/check_snapshot.py inventory\n");
     s
 }
 

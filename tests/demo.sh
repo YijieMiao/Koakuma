@@ -8,6 +8,13 @@ if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --keep ) ]]; then
   exit 2
 fi
 bin=${KOAKUMA_BIN:-"$PWD/target/release/koakuma"}
+if [[ -z ${KOAKUMA_BIN:-} ]]; then
+  if [[ -f "$PWD/koakuma.exe" ]]; then bin="$PWD/koakuma.exe"
+  elif [[ -f "$PWD/koakuma" ]]; then bin="$PWD/koakuma"
+  fi
+fi
+python=python3
+if [[ ${OS:-} == Windows_NT ]]; then python=python; fi
 if [[ $bin != /* ]]; then
   bin="$PWD/$bin"
 fi
@@ -61,7 +68,18 @@ if ! "$bin" verify snapshot --run; then
   cat snapshot/.lake/paper/verify.log >&2
   exit 1
 fi
-python3 - <<'PY'
+"$bin" verify snapshot --no-build
+"$bin" verify snapshot --against snapshot
+# Reject modified input before accepting a previously successful run.
+printf '\n-- unexpected change\n' >> snapshot/Doubling/Add.lean
+if "$bin" verify snapshot --against snapshot > rejected.log 2>&1; then
+  echo "Unexpectedly accepted a changed proof" >&2
+  exit 1
+fi
+grep -Fq "changed file Doubling/Add.lean" rejected.log
+cp original/Doubling/Add.lean snapshot/Doubling/Add.lean
+"$bin" verify snapshot
+"$python" - <<'PY'
 import json
 from pathlib import Path
 

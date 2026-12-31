@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-bin="$PWD/target/debug/koakuma"
+bin=${KOAKUMA_BIN:-"$PWD/target/debug/koakuma"}
+if [[ $bin != /* ]]; then bin="$PWD/$bin"; fi
 log=$(mktemp)
 KOAKUMA_BIN="$bin" bash tests/demo.sh --keep | tee "$log"
 work=$(sed -n 's/^Keeping demo files in //p' "$log")

@@ -4,6 +4,10 @@ koakuma is a command-line tool for sharing Lean 4 proofs. Give it a theorem name
 
 [简体中文](README.zh-CN.md) · [Walkthrough](docs/getting-started.md) · [Checking proof edits](docs/incremental.md) · [Contributing](CONTRIBUTING.md)
 
+## Download
+
+Get a [prebuilt archive](https://github.com/YijieMiao/koakuma/releases/latest) for macOS (Apple Silicon or Intel), Linux (x86-64 or ARM64) or Windows (x86-64). [Verify the checksum](INSTALL.md) and extract the entire folder. Run `./koakuma --version` or `.\koakuma.exe --version` in PowerShell. You can use the CLI without installing Rust or Cargo.
+
 ## Try it on a small proof
 
 The [example](examples/standalone/Doubling/Add.lean) proves that doubling distributes over addition. It uses only Lean core.
@@ -13,7 +17,16 @@ public theorem twice_add (m n : Nat) : twice (m + n) = twice m + twice n :=
   Nat.mul_add 2 m n
 ```
 
-Use Git, stable Rust with Cargo, Python 3.11+, Bash and elan. From the root of this repository on Linux or macOS, run
+You'll need Git, Bash, Python 3.11+ and elan for the demo. From the extracted folder, run the following in Bash. On Windows use Git Bash with native Windows elan and Python available as `python`. On macOS and Linux use `python3`.
+
+```bash
+elan toolchain install leanprover/lean4:v4.36.0
+export KOAKUMA="$PWD/koakuma"
+if [[ -f "$KOAKUMA.exe" ]]; then KOAKUMA="$KOAKUMA.exe"; fi
+bash tests/demo.sh --keep
+```
+
+To build from source instead, use stable Rust with Cargo. From the repository root on Linux or macOS, run
 
 ```bash
 elan toolchain install leanprover/lean4:v4.36.0

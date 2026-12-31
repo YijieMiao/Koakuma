@@ -2,7 +2,8 @@
 # Exercise theorem selection and a standalone rebuild with only Lean core.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-bin="$PWD/target/debug/koakuma"
+bin=${KOAKUMA_BIN:-"$PWD/target/debug/koakuma"}
+if [[ $bin != /* ]]; then bin="$PWD/$bin"; fi
 unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT ELAN_TOOLCHAIN LAKE_PACKAGES_DIR
 work=$(mktemp -d)
 echo "Test artifacts in $work"

@@ -33,8 +33,8 @@ def inventory():
     for base, dirs, names in os.walk("."):
         for name in dirs + names:
             require(not (Path(base)/name).is_symlink(), f"Symlink: {base}/{name}")
-        dirs[:] = [d for d in dirs if str(Path(base)/d) not in ignored]
-        actual.update(str(Path(base)/f) for f in names)
+        dirs[:] = [d for d in dirs if (Path(base) / d).as_posix() not in ignored]
+        actual.update((Path(base) / f).as_posix() for f in names)
     actual -= {"provenance/checksums.sha256", "provenance/freeze.json"}
     require(actual == listed, f"Inventory differs: {sorted(actual ^ listed)[:4]}")
     print("Source checksums match")

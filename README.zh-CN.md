@@ -4,6 +4,10 @@ koakuma 是一个用于分享 Lean 4 证明的命令行工具。给它一个定�
 
 [English](README.md) · [入门指南（英文）](docs/getting-started.md) · [检查证明改动（英文）](docs/incremental.md) · [参与开发（英文）](CONTRIBUTING.md)
 
+## 下载
+
+[下载预编译包](https://github.com/YijieMiao/koakuma/releases/latest)，支持 macOS（Apple 芯片或 Intel）、Linux（x86-64 或 ARM64）和 Windows（x86-64）。按[安装说明](INSTALL.md)核对校验值，完整解压后运行 `./koakuma --version`。Windows PowerShell 中使用 `.\koakuma.exe --version`。无需安装 Rust 或 Cargo。
+
 ## 试着导出一条定理
 
 [示例](examples/standalone/Doubling/Add.lean)证明两个自然数的和加倍，等于分别加倍后再相加。这个例子只用 Lean 核心库。
@@ -13,7 +17,16 @@ public theorem twice_add (m n : Nat) : twice (m + n) = twice m + twice n :=
   Nat.mul_add 2 m n
 ```
 
-准备 Git、稳定版 Rust 和 Cargo、Python 3.11+、Bash 及 elan。在 Linux 或 macOS 上，进入本仓库根目录运行
+完整示例需要 Git、Bash、Python 3.11+ 和 elan。进入解压目录，在 Bash 中执行下面的命令。Windows 请使用 Git Bash 和原生 Windows 版 elan，确保能调用 `python`。macOS 和 Linux 使用 `python3`。
+
+```bash
+elan toolchain install leanprover/lean4:v4.36.0
+export KOAKUMA="$PWD/koakuma"
+if [[ -f "$KOAKUMA.exe" ]]; then KOAKUMA="$KOAKUMA.exe"; fi
+bash tests/demo.sh --keep
+```
+
+如果希望从源码编译，请额外安装稳定版 Rust 和 Cargo。在 Linux 或 macOS 上，进入本仓库根目录运行
 
 ```bash
 elan toolchain install leanprover/lean4:v4.36.0

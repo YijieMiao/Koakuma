@@ -3,7 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tool="$PWD"
-bin="$tool/target/debug/koakuma"
+bin=${KOAKUMA_BIN:-"$tool/target/debug/koakuma"}
+if [[ $bin != /* ]]; then bin="$PWD/$bin"; fi
 unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT ELAN_TOOLCHAIN LAKE_PACKAGES_DIR
 work=$(mktemp -d)
 echo "Worker test artifacts in $work"

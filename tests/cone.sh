@@ -2,7 +2,8 @@
 # Exercise public/private dependency roles, conservative slicing and refusal.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-bin="$PWD/target/debug/koakuma"
+bin=${KOAKUMA_BIN:-"$PWD/target/debug/koakuma"}
+if [[ $bin != /* ]]; then bin="$PWD/$bin"; fi
 observer="$PWD/lean/Cone.lean"
 unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT ELAN_TOOLCHAIN LAKE_PACKAGES_DIR
 work=$(mktemp -d)

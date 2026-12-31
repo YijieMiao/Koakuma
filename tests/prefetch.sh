@@ -2,7 +2,8 @@
 # Use a synthetic locked project and a local stand-in for the cache command.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-bin="$PWD/target/debug/koakuma"
+bin=${KOAKUMA_BIN:-"$PWD/target/debug/koakuma"}
+if [[ $bin != /* ]]; then bin="$PWD/$bin"; fi
 unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT ELAN_TOOLCHAIN LAKE_PACKAGES_DIR
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_COMMON_DIR
 export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
