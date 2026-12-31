@@ -16,17 +16,13 @@ run-name: Build and test koakuma ${{ inputs.version }}
 permissions:
   contents: read
 
-concurrency:
-  group: binaries-${{ inputs.version }}
-  cancel-in-progress: false
-
 jobs:
   native:
     if: github.ref == 'refs/heads/main'
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-22.04-arm, macos-15, macos-15-intel, windows-2025]
+        os: [ubuntu-22.04, ubuntu-22.04-arm, macos-latest, macos-15-intel, windows-2025]
     name: Package on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
@@ -85,6 +81,11 @@ jobs:
 
   publish:
     name: Publish verified packages
+    # A queued platform must not block testing a newer commit. Only the
+    # publisher needs exclusive access, and it checks main again below.
+    concurrency:
+      group: publish-${{ inputs.version }}
+      cancel-in-progress: false
     needs: native
     if: inputs.publish && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
