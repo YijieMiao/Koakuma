@@ -5,7 +5,7 @@ license = "Apache-2.0"
 description = "Extract reproducible Lean paper snapshots from pinned Git trees"
 version = "1.0.1"
 edition = "2024"
-repository = "https://github.com/YijieMiao/koakuma"
+repository = "https://github.com/YijieMiao/Koakuma"
 publish = false
 
 [[bin]]

@@ -1,4 +1,4 @@
-# Contributing to koakuma
+# Contributing to Koakuma
 
 Start with the [standalone demo](docs/getting-started.md). It exercises the
 CLI using only Lean core and a temporary Git repository. You can develop and

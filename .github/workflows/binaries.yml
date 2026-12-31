@@ -1,5 +1,5 @@
 name: Prebuilt binaries
-run-name: Build and test koakuma ${{ inputs.version }}
+run-name: Build and test Koakuma ${{ inputs.version }}
 
 "on":
   workflow_dispatch:
@@ -121,5 +121,5 @@ jobs:
           sha256sum "${files[@]}" | tee SHA256SUMS
           sha256sum --check SHA256SUMS
           gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "koakuma $VERSION" --notes-file "../docs/releases/$VERSION.md" \
+            --title "Koakuma $VERSION" --notes-file "../docs/releases/$VERSION.md" \
             "${files[@]}" SHA256SUMS

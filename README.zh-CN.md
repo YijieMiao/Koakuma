@@ -1,12 +1,12 @@
-# koakuma
+# Koakuma
 
-koakuma 是一个用于分享 Lean 4 证明的命令行工具。给它一个定理名，它会沿着导入关系找齐所需的源码模块，生成一个独立的 Lake 项目。导出时会记录 Git 提交和依赖版本，方便其他人阅读、修改和重新编译证明。
+Koakuma 是一个用于分享 Lean 4 证明的命令行工具。给它一个定理名，它会沿着导入关系找齐所需的源码模块，生成一个独立的 Lake 项目。导出时会记录 Git 提交和依赖版本，方便其他人阅读、修改和重新编译证明。
 
 [English](README.md) · [入门指南（英文）](docs/getting-started.md) · [检查证明改动（英文）](docs/incremental.md) · [参与开发（英文）](CONTRIBUTING.md)
 
 ## 下载
 
-[下载预编译包](https://github.com/YijieMiao/koakuma/releases/latest)，支持 macOS（Apple 芯片或 Intel）、Linux（x86-64 或 ARM64）和 Windows（x86-64）。按[安装说明](INSTALL.md)核对校验值，完整解压后运行 `./koakuma --version`。Windows PowerShell 中使用 `.\koakuma.exe --version`。无需安装 Rust 或 Cargo。
+[下载预编译包](https://github.com/YijieMiao/Koakuma/releases/latest)，支持 macOS（Apple 芯片或 Intel）、Linux（x86-64 或 ARM64）和 Windows（x86-64）。按[安装说明](INSTALL.md)核对校验值，完整解压后运行 `./koakuma --version`。Windows PowerShell 中使用 `.\koakuma.exe --version`。无需安装 Rust 或 Cargo。
 
 ## 试着导出一条定理
 
@@ -41,7 +41,7 @@ bash tests/demo.sh --keep
 Demo passed with 3 modules and 9 verification steps.
 ```
 
-打开脚本打印的临时目录，进入 `snapshot/`。里面有[加倍的定义](examples/standalone/Doubling/Base.lean)、[这条定理](examples/standalone/Doubling/Add.lean)和[一个调用它两次的测试](examples/standalone/Doubling/Check.lean)。另一个文件里[关于零的引理](examples/standalone/Doubling/Zero.lean)没有被用到，所以不会导出。koakuma 按完整文件提取，同一模块里的其他声明也会保留。
+打开脚本打印的临时目录，进入 `snapshot/`。里面有[加倍的定义](examples/standalone/Doubling/Base.lean)、[这条定理](examples/standalone/Doubling/Add.lean)和[一个调用它两次的测试](examples/standalone/Doubling/Check.lean)。另一个文件里[关于零的引理](examples/standalone/Doubling/Zero.lean)没有被用到，所以不会导出。Koakuma 按完整文件提取，同一模块里的其他声明也会保留。
 
 ## 用在自己的项目里
 

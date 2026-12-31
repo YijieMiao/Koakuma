@@ -63,7 +63,7 @@ def package(dest):
             subprocess.run([sys.executable, "scripts/binary_licenses.py"],
                            cwd=ROOT, stdout=file, check=True)
         (stage / "BUILD.txt").write_text(
-            f"koakuma {VERSION}\nhttps://github.com/YijieMiao/koakuma/commit/{commit}\n"
+            f"Koakuma {VERSION}\nhttps://github.com/YijieMiao/Koakuma/commit/{commit}\n"
             f"Cargo.lock SHA-256 {hashlib.sha256((ROOT / 'Cargo.lock').read_bytes()).hexdigest()}\n"
             f"{rustc}\n", encoding="utf-8")
         archive = Path(shutil.make_archive(str(dest / base), kind, tmp, base))
@@ -71,7 +71,7 @@ def package(dest):
         shutil.unpack_archive(archive, check.parent)
         for tool in ("koakuma", "lean-paper-export"):
             binary = check / (tool + suffix)
-            if output(binary, "--version", cwd=check) != f"koakuma {VERSION}":
+            if output(binary, "--version", cwd=check) != f"Koakuma {VERSION}":
                 raise SystemExit(f"Wrong binary version for {tool}")
             run(binary, "--help", cwd=check)
         # Never let a developer's environment select a different executable.

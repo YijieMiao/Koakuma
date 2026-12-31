@@ -1,5 +1,5 @@
-koakuma
-Copyright koakuma contributors
+Koakuma
+Copyright Koakuma contributors
 
 The interface observation code in lean/PaperInterface.lean and lean/Worker.lean
 is adapted from scripts/PublicInterface.lean in LeanGeometry, by the

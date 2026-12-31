@@ -4,7 +4,7 @@ This command is for a single proof edit in a module-mode library built with Lean
 
 ## Try it on the demo
 
-Follow [the walkthrough](getting-started.md) and set `work` to the directory printed by `bash tests/demo.sh --keep`. Run these commands from the koakuma checkout.
+Follow [the walkthrough](getting-started.md) and set `work` to the directory printed by `bash tests/demo.sh --keep`. Run these commands from the Koakuma checkout.
 
 ```bash
 tool=target/release/koakuma

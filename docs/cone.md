@@ -1,6 +1,6 @@
 # Declaration dependencies and experimental pruning
 
-Use `cone` on a trusted, already compiled koakuma candidate. It invokes Lake, Lean and the candidate's dependency check. Use a controlled environment for projects you did not write. Keep JSON reports outside the candidate. A current build, trusted dependency checkouts and intact inventory are required. A verification receipt is optional.
+Use `cone` on a trusted, already compiled Koakuma candidate. It invokes Lake, Lean and the candidate's dependency check. Use a controlled environment for projects you did not write. Keep JSON reports outside the candidate. A current build, trusted dependency checkouts and intact inventory are required. A verification receipt is optional.
 
 ```sh
 # Use the original selection from a previously built candidate.

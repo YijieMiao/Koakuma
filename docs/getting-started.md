@@ -8,7 +8,7 @@ uses and a separate test that applies it twice. The example uses only Lean core.
 
 Use a Bash shell on Linux or macOS. Put Git, stable Rust with Cargo, Python 3.11+
 as `python3`, and elan with its `lean` and `lake` commands on your path. Run
-these commands from the koakuma repository root. The initial toolchain and Cargo
+these commands from the Koakuma repository root. The initial toolchain and Cargo
 downloads may need network access.
 
 ```bash

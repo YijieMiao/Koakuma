@@ -24,6 +24,7 @@ use std::{
 #[derive(Parser)]
 #[command(
     name = "koakuma",
+    display_name = "Koakuma",
     version,
     about = "Extract and check Lean paper snapshots from a pinned local Git tree"
 )]

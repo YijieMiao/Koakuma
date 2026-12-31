@@ -9,7 +9,7 @@ const BUILD: &str = ".lake/build/lib/lean";
 
 #[derive(clap::Args)]
 pub struct Options {
-    /// A trusted, compiled koakuma candidate.
+    /// A trusted, compiled Koakuma candidate.
     dir: PathBuf,
     /// Exact public theorem name. Repeat to override the candidate selection.
     #[arg(long)]

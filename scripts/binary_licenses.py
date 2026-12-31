@@ -64,7 +64,7 @@ def main():
     packages = [p for p in metadata["packages"] if p["id"] != metadata["resolve"]["root"]]
     if not packages:
         raise SystemExit("No Cargo dependencies found")
-    sections = [f"koakuma third-party notices\nCargo dependencies for {host} "
+    sections = [f"Koakuma third-party notices\nCargo dependencies for {host} "
                 f"(including build dependencies): {len(packages)}"]
     for p in sorted(packages, key=lambda item: (item["name"], item["version"])):
         name, version, source = p["name"], p["version"], p["source"]

@@ -19,7 +19,7 @@ if [[ $bin != /* ]]; then
   bin="$PWD/$bin"
 fi
 if [[ ! -x $bin ]]; then
-  echo "Build koakuma with cargo build --locked --release or set KOAKUMA_BIN to its path." >&2
+  echo "Build Koakuma with cargo build --locked --release or set KOAKUMA_BIN to its path." >&2
   exit 1
 fi
 

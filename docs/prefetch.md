@@ -45,7 +45,7 @@ be marked as inherited. The command checks an existing Mathlib checkout
 before execution and requires a clean checkout at the expected revision and
 origin afterward. It rechecks the snapshot inventory before reporting success.
 
-With `--fetch`, koakuma runs `lake exe cache get` in the snapshot and passes
+With `--fetch`, Koakuma runs `lake exe cache get` in the snapshot and passes
 each module as a separate argument. It sets `MATHLIB_NO_CACHE_ON_UPDATE=1`
 to suppress the automatic cache request during dependency setup. Lake output
 goes to standard error, leaving standard output for JSON. The

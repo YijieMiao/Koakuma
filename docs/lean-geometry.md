@@ -1,8 +1,8 @@
 # LeanGeometry export reference
 
-[koakuma](../README.md) · [General walkthrough](getting-started.md) · [Benchmark protocol](benchmarks.md)
+[Koakuma](../README.md) · [General walkthrough](getting-started.md) · [Benchmark protocol](benchmarks.md)
 
-These examples are specific to the LeanGeometry adapter. Use the standalone walkthrough for a new project. Run the commands below from the koakuma repository root. The KAWA explorer checks also require Node.js.
+These examples are specific to the LeanGeometry adapter. Use the standalone walkthrough for a new project. Run the commands below from the Koakuma repository root. The KAWA explorer checks also require Node.js.
 
 ## Paper presets
 
